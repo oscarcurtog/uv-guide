@@ -1,18 +1,24 @@
-# uv-guide
-Este repositorio contiene una guía paso a paso para crear proyectos reproducibles en Python utilizando [uv](https://astral.sh/uv), tanto en entornos como JupyterLab o editores como Cursor/VS Code.
+# Arranca un proyecto Python con uv
 
----
+Guía en español para fijar la versión de Python, gestionar dependencias y reproducir un entorno en la terminal, Cursor, VS Code o JupyterLab.
 
-````markdown
-# Guía definitiva — “Plantilla UV”
+## Empieza aquí
 
-*(para arrancar proyectos profesionales en Python, tanto en JupyterLab como en Cursor/VS Code)*
+Instala uv con el método de tu sistema y ejecuta este ejemplo en una carpeta nueva. [Instalación oficial](https://docs.astral.sh/uv/getting-started/installation/).
 
----
+```bash
+uv init mi_proyecto
+cd mi_proyecto
+uv python pin 3.12
+uv sync
+uv run python --version
+```
+
+El paso `uv sync` prepara el entorno y crea o actualiza `uv.lock`. Guarda `pyproject.toml`, `.python-version` y `uv.lock` para que otra persona pueda ejecutar `uv sync --locked` al clonar el proyecto. [Guía de proyectos](https://docs.astral.sh/uv/guides/projects/).
 
 ## 0 · Instala **uv** (hazlo **una vez** por máquina)
 
-Elige el método que mejor encaje con tu sistema. Todos los comandos añaden `uv` al **PATH** y habilitan *autoupdate* salvo que se indique lo contrario.
+Elige el método que mejor encaje con tu sistema. La forma de añadir uv al PATH y actualizarlo depende del método de instalación.
 
 | Sistema                        | Método recomendado      | Comando                                                                                                   |
 | ------------------------------ | ----------------------- | --------------------------------------------------------------------------------------------------------- |
@@ -28,8 +34,8 @@ Elige el método que mejor encaje con tu sistema. Todos los comandos añaden `uv
 
 ```bash
 uv --version     # p. ej. “uv 0.7.13”
-uv self update   # actualiza a la última versión estable
-````
+uv self update   # para instalaciones compatibles con la actualización automática
+```
 
 ---
 
@@ -38,7 +44,7 @@ uv self update   # actualiza a la última versión estable
 ```bash
 mkdir mi_proyecto && cd mi_proyecto
 git init -b main
-uv init           # genera pyproject.toml, .gitignore, README, main.py, .venv
+uv init           # crea la estructura inicial del proyecto
 ```
 
 ---
@@ -58,7 +64,7 @@ uv python pin 3.12       # fija la versión para el proyecto (.python-version)
 uv add fastapi                     # dependencias de producción
 uv add pytest ruff --dev           # dependencias de desarrollo
 uv add "gradio[all]" --dev         # extras opcionales
-uv add -e .                        # instala tu propio paquete en modo editable
+# uv sync instala el proyecto en modo editable si está configurado como paquete
 ```
 
 `uv add` actualiza `pyproject.toml`, refresca `.venv` y re-genera `uv.lock` de una sola vez.
@@ -82,9 +88,9 @@ Ejecuta siempre estos pasos antes de hacer *commit* o en CI.
 uv run main.py                  # ejecuta tu app dentro de .venv
 uv run -m pytest -q             # tests
 uv pip tree                     # árbol de dependencias
-uv pip check                    # vulnerabilidades / incompatibilidades
+uv pip check                     # comprueba dependencias instaladas incompatibles o ausentes
 uv tool install ruff            # CLI global aislada (sustituye a pipx)
-uvx run httpie https://api.dev  # herramienta efímera (se borra al salir)
+uvx --from httpie http --version # ejecuta una herramienta sin añadirla al proyecto
 ```
 
 ---
@@ -217,10 +223,10 @@ uv run pre-commit install
 ```
 uv init
 uv python install X   |  uv python pin X
-uv add paquete [...] [--dev]   |  uv add -e .
+uv add paquete [...] [--dev]
 uv lock   |   uv sync --locked
 uv run script.py
-uv tool install X     |  uvx run X
+uv tool install X     |  uvx X
 ```
 
 ---
@@ -244,10 +250,3 @@ uv tool install X     |  uvx run X
 * Actualiza **uv** con `uv self update`
 
 ---
-
-
-```
-
-
-
-```
